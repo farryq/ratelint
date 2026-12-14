@@ -1,19 +1,50 @@
 {
   "name": "@farryq/ratelint",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-dependency local API Rate-Limit & Brute-Force Protection auditor — catches unprotected auth/LLM endpoints, skipFailedRequests: true, missing trust proxy & unbounded body limits in CI.",
   "type": "module",
   "license": "MIT",
   "author": "farryq",
-  "repository": { "type": "git", "url": "https://github.com/farryq/ratelint.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/farryq/ratelint.git"
+  },
   "homepage": "https://github.com/farryq/ratelint#readme",
-  "bugs": { "url": "https://github.com/farryq/ratelint/issues" },
-  "keywords": ["rate-limit", "brute-force", "dos", "api-security", "devsecops", "sarif", "linter", "cli"],
-  "bin": { "ratelint": "./dist/cli.js" },
+  "bugs": {
+    "url": "https://github.com/farryq/ratelint/issues"
+  },
+  "keywords": [
+    "rate-limit",
+    "brute-force",
+    "dos",
+    "api-security",
+    "devsecops",
+    "sarif",
+    "linter",
+    "cli"
+  ],
+  "bin": {
+    "ratelint": "./dist/cli.js"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist", "README.md", "LICENSE"],
-  "engines": { "node": ">=18.0.0" },
-  "scripts": { "build": "tsup", "typecheck": "tsc --noEmit", "test": "vitest run" },
-  "devDependencies": { "@types/node": "^22.10.2", "tsup": "^8.3.5", "typescript": "^5.7.2", "vitest": "^3.0.4" }
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  }
 }

@@ -11,3 +11,15 @@ npx @farryq/ratelint src/ --sarif > ratelint.sarif
 
 ## License
 MIT
+
+## CI Baseline Diffing & PR Markdown (v0.2.0)
+
+```bash
+# Snapshot existing findings once
+npx @farryq/ratelint . --save-baseline .ratelint-baseline.json
+
+# Fail PRs only on newly introduced issues + emit Markdown summary
+npx @farryq/ratelint . --baseline .ratelint-baseline.json --fail-on high --markdown
+```
+
+Supports optional `.ratelintrc.json` config (`ignoreRules`, `failOn`, `baseline`).
