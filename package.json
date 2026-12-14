@@ -1,6 +1,6 @@
 {
   "name": "@farryq/ratelint",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Zero-dependency local API Rate-Limit & Brute-Force Protection auditor — catches unprotected auth/LLM endpoints, skipFailedRequests: true, missing trust proxy & unbounded body limits in CI.",
   "type": "module",
   "license": "MIT",

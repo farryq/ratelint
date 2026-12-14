@@ -23,3 +23,20 @@ npx @farryq/ratelint . --baseline .ratelint-baseline.json --fail-on high --markd
 ```
 
 Supports optional `.ratelintrc.json` config (`ignoreRules`, `failOn`, `baseline`).
+
+## Inline Suppression & GitHub Action (v0.3.0)
+
+Silence vetted exceptions right at the line of code:
+```text
+// ratelint-disable-next-line RULE_ID
+# ratelint-disable-line
+```
+
+Write reports cleanly to disk with `--output report.sarif`, or use directly in GitHub Actions:
+```yaml
+- uses: farryq/ratelint@v0.3.0
+  with:
+    path: .
+    fail-on: high
+    sarif-file: ratelint.sarif
+```
