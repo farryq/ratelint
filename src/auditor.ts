@@ -112,6 +112,28 @@ export function lintRateLimitSource(content: string, fileLabel = "routes.ts"): F
         fix: 'Restrict JSON/form body size to <= 1mb (e.g. express.json({ limit: "1mb" })) and stream large uploads.',
       });
     }
+
+    if (/\.set\s*\(\s*['"]trust proxy['"]\s*,\s*true\s*\)/.test(raw)) {
+      findings.push({
+        file: fileLabel,
+        line: lineNo,
+        rule: "RTL009-TRUST-PROXY-BOOLEAN-TRUE",
+        severity: "critical",
+        message: "app.set('trust proxy', true) trusts arbitrary X-Forwarded-For headers, allowing trivial rate-limit bypass.",
+        fix: "Set app.set('trust proxy', 1) (exact hop count) or an explicit trusted proxy subnet.",
+      });
+    }
+
+    if (/\bstandardHeaders\s*:\s*false\b/.test(raw)) {
+      findings.push({
+        file: fileLabel,
+        line: lineNo,
+        rule: "RTL010-DISABLED-STANDARD-HEADERS",
+        severity: "low",
+        message: "standardHeaders: false hides Retry-After / RateLimit-* headers from well-behaved API clients.",
+        fix: 'Enable standardHeaders: "draft-7" (or true) so clients can back off gracefully.',
+      });
+    }
   });
 
   if (/location\s+\/(?:api|login)\b/.test(content) && !/\blimit_req\b/.test(content)) {
